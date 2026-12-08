@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f2e8" />
+    <meta name="description" content="Descubra uma mulher inspiradora da Bíblia em um sorteio único." />
+    <title>Mulheres da Bíblia — um nome, uma história</title>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#inicio" aria-label="Mulheres da Bíblia, início">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>entre elas</span>
+        </a>
+        <span class="top-note">Uma história para descobrir</span>
+      </header>
+
+      <main id="inicio">
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> MULHERES DA BÍBLIA</p>
+            <h1 id="page-title">Um nome.<br /><em>Uma história.</em></h1>
+            <p class="intro">Digite seu nome e descubra uma mulher da Bíblia para conhecer mais de perto.</p>
+
+            <form id="draw-form" class="draw-form">
+              <label for="person-name">Como podemos chamar você?</label>
+              <div class="input-row">
+                <input id="person-name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Seu nome" required />
+                <button id="draw-button" type="submit">
+                  <span>Sortear meu nome</span><span aria-hidden="true">↗</span>
+                </button>
+              </div>
+              <p class="privacy-note"><span aria-hidden="true">✦</span> Seu nome é usado somente para este sorteio.</p>
+            </form>
+
+            <section id="result" class="result-card" aria-live="polite" hidden>
+              <p class="result-kicker">SEU NOME É</p>
+              <h2 id="result-name"></h2>
+              <p id="result-message"></p>
+              <button id="share-button" class="share-button" type="button">Compartilhar resultado <span aria-hidden="true">↗</span></button>
+            </section>
+
+            <p id="status" class="status" role="status" hidden></p>
+          </div>
+
+          <div class="hero-art" aria-label="Ilustração botânica em tons de rosa e verde">
+            <div class="art-sun"></div>
+            <div class="art-circle"></div>
+            <div class="art-caption">fé · coragem · propósito</div>
+            <svg class="botanical" viewBox="0 0 500 590" role="img" aria-label="Ramos delicados com flores">
+              <path class="stem" d="M245 580C243 474 278 377 253 279 236 211 263 132 319 63" />
+              <path class="stem" d="M251 404C204 351 157 321 89 308" />
+              <path class="stem" d="M263 326C322 285 370 239 405 176" />
+              <path class="stem" d="M245 493C193 458 148 424 113 376" />
+              <path class="stem" d="M252 260C211 216 185 172 179 122" />
+              <path class="leaf leaf-one" d="M171 328C123 268 73 267 56 288 74 333 121 351 171 328Z" />
+              <path class="leaf leaf-two" d="M291 301C319 231 365 211 391 229 385 281 345 311 291 301Z" />
+              <path class="leaf leaf-three" d="M188 451C146 398 100 393 79 414 95 459 139 477 188 451Z" />
+              <path class="leaf leaf-four" d="M259 214C235 159 245 117 273 103 308 133 306 179 259 214Z" />
+              <path class="leaf-vein" d="M76 294 162 327M307 296l73-59M99 420l77 32M260 197l10-77" />
+              <g class="flower flower-a" transform="translate(324 57)"><circle r="12"/><ellipse cy="-22" ry="19" rx="10"/><ellipse cy="22" ry="19" rx="10"/><ellipse cx="22" ry="10" rx="19"/><ellipse cx="-22" ry="10" rx="19"/><circle class="flower-center" r="9"/></g>
+              <g class="flower flower-b" transform="translate(177 113) scale(.8)"><circle r="12"/><ellipse cy="-22" ry="19" rx="10"/><ellipse cy="22" ry="19" rx="10"/><ellipse cx="22" ry="10" rx="19"/><ellipse cx="-22" ry="10" rx="19"/><circle class="flower-center" r="9"/></g>
+              <g class="flower flower-c" transform="translate(408 168) scale(.65)"><circle r="12"/><ellipse cy="-22" ry="19" rx="10"/><ellipse cy="22" ry="19" rx="10"/><ellipse cx="22" ry="10" rx="19"/><ellipse cx="-22" ry="10" rx="19"/><circle class="flower-center" r="9"/></g>
+              <g class="flower flower-d" transform="translate(91 302) scale(.62)"><circle r="12"/><ellipse cy="-22" ry="19" rx="10"/><ellipse cy="22" ry="19" rx="10"/><ellipse cx="22" ry="10" rx="19"/><ellipse cx="-22" ry="10" rx="19"/><circle class="flower-center" r="9"/></g>
+              <circle class="bud" cx="288" cy="98" r="7"/><circle class="bud" cx="132" cy="389" r="6"/><circle class="bud" cx="371" cy="240" r="5"/>
+            </svg>
+            <div class="art-seal"><span>✳</span><small>cada nome<br />é único</small></div>
+          </div>
+        </section>
+
+        <section class="how-it-works" aria-label="Como funciona">
+          <div><span class="step-number">01</span><p>Escreva seu nome</p></div>
+          <span class="step-line" aria-hidden="true"></span>
+          <div><span class="step-number">02</span><p>Receba um nome bíblico</p></div>
+          <span class="step-line" aria-hidden="true"></span>
+          <div><span class="step-number">03</span><p>Descubra essa história</p></div>
+        </section>
+      </main>
+
+      <footer><span>Feito para celebrar histórias de fé.</span><span id="remaining-count">Uma lista, muitos exemplos.</span></footer>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
+
