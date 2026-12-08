@@ -75,15 +75,33 @@ form.addEventListener("submit", async (event) => {
 });
 
 shareButton.addEventListener("click", async () => {
-  const text = `Eu tirei ${resultName.textContent} no sorteio Mulheres da Bíblia!`;
+  const text = `Eu tirei ${resultName.textContent} no sorteio Mulheres da Bíblia!\n${location.href}`;
+  shareButton.disabled = true;
+  shareButton.setAttribute("aria-busy", "true");
+
   try {
-    if (navigator.share) await navigator.share({ title: "Mulheres da Bíblia", text, url: location.href });
-    else {
-      await navigator.clipboard.writeText(`${text} ${location.href}`);
-      showStatus("Resultado copiado para compartilhar!", "complete");
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const temporaryInput = document.createElement("textarea");
+      temporaryInput.value = text;
+      temporaryInput.setAttribute("readonly", "");
+      temporaryInput.style.position = "fixed";
+      temporaryInput.style.opacity = "0";
+      document.body.append(temporaryInput);
+      temporaryInput.select();
+      const copied = document.execCommand("copy");
+      temporaryInput.remove();
+      if (!copied) throw new Error("Não foi possível copiar o resultado.");
     }
+
+    showStatus("Resultado e link copiados! Agora é só colar onde quiser compartilhar.", "complete");
   } catch (error) {
-    if (error.name !== "AbortError") showStatus("Não foi possível compartilhar agora.", "error");
+    console.error(error);
+    showStatus("Não foi possível copiar automaticamente. Tente novamente ou copie o link do site.", "error");
+  } finally {
+    shareButton.disabled = false;
+    shareButton.removeAttribute("aria-busy");
   }
 });
 
